@@ -1,0 +1,27 @@
+@startuml
+
+interface Desconto {
+ +aplicar(valor): double
+}
+
+class DescontoBlackFriday
+class DescontoVip
+class DescontoCupom
+class DescontoNenhum
+
+class CalculadoraDesconto {
+ +calcular(valor, desconto): double
+}
+
+class Cliente
+class Main
+
+Desconto <|.. DescontoBlackFriday
+Desconto <|.. DescontoVip
+Desconto <|.. DescontoCupom
+Desconto <|.. DescontoNenhum
+
+CalculadoraDesconto --> Desconto
+Main --> Cliente
+
+@enduml
